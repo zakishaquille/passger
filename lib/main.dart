@@ -15,7 +15,7 @@ class PasswordManagerApp extends StatelessWidget {
       title: 'Password Manager',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blueAccent),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFAA3929)),
         useMaterial3: true,
         fontFamily: 'Inter', // Custom font placeholder
       ),

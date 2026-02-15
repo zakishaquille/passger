@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:passger/services/auth_service.dart';
 import 'package:passger/ui/screens/home_screen.dart';
 
@@ -46,8 +47,8 @@ class _AuthScreenState extends State<AuthScreen> {
 
   Future<void> _handleAction() async {
     final pin = _pinController.text;
-    if (pin.length < 4) {
-      setState(() => _error = 'PIN minimal 4 angka');
+    if (pin.length != 4) {
+      setState(() => _error = 'PIN harus 4 angka');
       return;
     }
 
@@ -78,7 +79,7 @@ class _AuthScreenState extends State<AuthScreen> {
               const Icon(
                 Icons.lock_outline,
                 size: 80,
-                color: Colors.blueAccent,
+                color: Color(0xFFAA3929),
               ),
               const SizedBox(height: 32),
               Text(
@@ -104,6 +105,7 @@ class _AuthScreenState extends State<AuthScreen> {
                 obscureText: true,
                 keyboardType: TextInputType.number,
                 textAlign: TextAlign.center,
+                inputFormatters: [LengthLimitingTextInputFormatter(4)],
                 decoration: InputDecoration(
                   hintText: 'xxxx',
                   errorText: _error,
@@ -120,7 +122,7 @@ class _AuthScreenState extends State<AuthScreen> {
               ElevatedButton(
                 onPressed: _handleAction,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blueAccent,
+                  backgroundColor: const Color(0xFFAA3929),
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
